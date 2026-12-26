@@ -10,7 +10,7 @@
 #SBATCH --ntasks-per-node=1
 #SBATCH --time=12:00:00
 
-# usage: sbatch run_setr.sh <ragtime1|neuclir1>
+# usage: sbatch run_setr.sh <ragtime1|neuclir1|crux-mds-duc04>
 
 # ENV
 source ~/.bashrc
@@ -27,7 +27,8 @@ SYSTEM=$1
 case "$SYSTEM" in
     ragtime1) TOPICS=data/ragtime2025.topics.test.jsonl ;;
     neuclir1) TOPICS=data/neuclir2024.topics.test.jsonl ;;
-    *) echo "usage: sbatch $0 <ragtime1|neuclir1>" >&2; exit 1 ;;
+    crux-mds-duc04) TOPICS=data/crux-mds-duc04.topics.test.jsonl ;;
+    *) echo "usage: sbatch $0 <ragtime1|neuclir1|crux-mds-duc04>" >&2; exit 1 ;;
 esac
 
 for BASE in modernbert-base.cover-5k Qwen3-Embedding-0.6B; do
